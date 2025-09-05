@@ -1,0 +1,24 @@
+<h1>NgRx Signal Store Todo</h1>
+
+<mat-form-field class="todo-input">
+  <mat-label>Enter a TODO and press enter</mat-label>
+  <input matInput #input (keyup.enter)="addTodo(input.value); input.value=''" />
+  <mat-icon matSuffix></mat-icon>
+</mat-form-field>
+
+<mat-button-toggle-group #filter>
+  <mat-button-toggle value="all">All</mat-button-toggle>
+  <mat-button-toggle value="active">Active</mat-button-toggle>
+  <mat-button-toggle value="completed">Completed</mat-button-toggle>
+</mat-button-toggle-group>
+
+<mat-selection-list class="todos-list">
+  @for (todo of todos$ | async; track todo.id; let i = $index) {
+    <mat-list-option>
+      <div class="todo-item">
+        <mat-icon>delete</mat-icon>
+        <span>{{ todo.title }}</span>
+      </div>
+    </mat-list-option>
+  }
+</mat-selection-list>

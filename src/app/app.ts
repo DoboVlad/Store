@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { TodosList } from './todos-list/todos-list';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [TodosList],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
